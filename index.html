@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>For Rakshu 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Pacifico&display=swap" rel="stylesheet" />
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe6eb, #e6f0ff);
+    color: #444;
+    overflow-x: hidden;
+    position: relative;
+    transition: background-color 0.6s, color 0.6s;
+  }
+  header {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    backdrop-filter: blur(8px);
+  }
+  header h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.5rem;
+    color: #ff9aa2;
+    text-shadow: 1px 1px 2px rgba(255,182,193,0.4);
+  }
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    position: relative;
+  }
+  nav button {
+    background: #ffd1dc;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: background 0.4s, transform 0.3s, box-shadow 0.4s;
+  }
+  nav button::after {
+    content: "";
+    position: absolute;
+    left: -100%;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.3);
+    transition: left 0.4s;
+  }
+  nav button:hover::after {
+    left: 0;
+  }
+  nav button:hover {
+    background: #ffb6c1;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  }
+  .ribbon {
+    position: absolute;
+    bottom: -4px;
+    height: 4px;
+    background: linear-gradient(90deg, #ff9aa2, #ffb6c1);
+    border-radius: 2px;
+    transition: left 0.3s, width 0.3s;
+    z-index: 0;
+  }
+  .section {
+    display: none;
+    padding: 2rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .section.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 1rem;
+  }
+  .photo-card {
+    perspective: 1000px;
+    cursor: pointer;
+  }
+  .photo-inner {
+    position: relative;
+    height: 300px;
+    transform-style: preserve-3d;
+    transition: transform 0.8s;
+  }
+  .photo-card:hover .photo-inner,
+  .photo-card.flip .photo-inner {
+    transform: rotateY(180deg);
+  }
+  .photo-front,
+  .photo-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    backface-visibility: hidden;
+    overflow: hidden;
+  }
+  .photo-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .photo-back {
+    background: linear-gradient(135deg, #ffe6eb, #e6f0ff);
+    color: #ff6f91;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    text-align: center;
+    transform: rotateY(180deg);
+  }
+  .timeline {
+    max-width: 700px;
+    margin: auto;
+    position: relative;
+    padding: 2rem 0;
+  }
+  .timeline::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    background: #ffb6c1;
+  }
+  .memory {
+    width: 50%;
+    position: relative;
+    padding: 1rem;
+  }
+  .memory.left {
+    left: 0;
+  }
+  .memory.right {
+    left: 50%;
+  }
+  .memory::after {
+    content: "";
+    position: absolute;
+    top: 15px;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border: 4px solid #ffb6c1;
+    border-radius: 50%;
+    z-index: 1;
+  }
+  .memory.left::after {
+    right: -10px;
+  }
+  .memory.right::after {
+    left: -10px;
+  }
+  .memory-content {
+    background: rgba(255,255,255,0.95);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    padding: 1rem;
+    position: relative;
+  }
+  .floating {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    animation: floatUp 10s linear infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0); opacity:0; }
+    10% { opacity:1; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity:0; }
+  }
+  #countdown-lock {
+    position: fixed;
+    inset: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(6px);
+    z-index: 10000;
+    font-family: 'Pacifico', cursive;
+    color: #ff6f91;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  #countdown-lock.hidden {
+    display: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+  #countdown-lock h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+  #countdown-lock p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+  }
+  #countdown-lock #countdown-timer {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    font-family: 'Poppins', sans-serif;
+    color: #ff406e;
+  }
+  #celebrate-btn {
+    background: linear-gradient(135deg, #ff9aa2, #ff6f91);
+    border: none;
+    color: white;
+    font-weight: 700;
+    font-size: 1.3rem;
+    padding: 0.7rem 2rem;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(255,111,145,0.6);
+    display: block;
+    margin: 1.5rem auto;
+    font-family: 'Poppins', sans-serif;
+    transition: background-color 0.4s, transform 0.3s;
+  }
+  #celebrate-btn:hover {
+    background: linear-gradient(135deg, #ff729a, #ff3b5f);
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(255,59,95,0.8);
+  }
+  #celebrate-gif {
+    display: block;
+    margin: 20px auto 0 auto;
+    max-width: 320px;
+    width: 90%;
+    border-radius: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(50px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    height: auto;
+    overflow: visible;
+  }
+  #celebrate-gif.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  #fireworks-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2147483647;
+    mix-blend-mode: screen;
+  }
+  canvas.fireworks-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  body.night-mode {
+    background: #0a0a23;
+    color: #eee;
+  }
+  body.night-mode header {
+    background: rgba(10,10,35,0.85);
+    box-shadow: 0 0 20px rgba(255,105,133,0.5);
+  }
+  body.night-mode nav button {
+    background: #ff729a;
+    color: #fff;
+  }
+  body.night-mode nav button:hover {
+    background: #ff3b5f;
+  }
+  body.night-mode .ribbon {
+    background: linear-gradient(90deg, #ff406e, #ff1a45);
+  }
+  body.night-mode .photo-back {
+    background: #2a2a52;
+    color: #ffd1dc;
+  }
+  body.night-mode .memory-content {
+    background: rgba(20,20,58,0.95);
+    color: #ffd1dc;
+  }
+  @media (max-width: 768px) {
+    nav {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    nav button {
+      width: 100%;
+      font-size: 1.1rem;
+      padding: 0.7rem 0;
+    }
+    .timeline {
+      padding: 1rem;
+    }
+    .memory {
+      width: 100% !important;
+      padding-left: 20px !important;
+    }
+    .memory.left::after, .memory.right::after {
+      left: 10px !important;
+      right: auto !important;
+    }
+    .gallery {
+      grid-template-columns: repeat(auto-fit, minmax(140px,1fr));
+      gap: 1rem;
+    }
+    #letters {
+      padding: 1rem;
+    }
+  }
+  #letters .letter-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.7rem;
+    margin-bottom: 1.5rem;
+  }
+  #letters .letter-tabs button {
+    background: linear-gradient(90deg, #ff9aa2, #ff6f91);
+    border: none;
+    border-radius: 24px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(255,111,145,0.15);
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+  #letters .letter-tabs button.active {
+    background: linear-gradient(90deg, #ff729a, #ff3b5f);
+    box-shadow: 0 4px 14px rgba(255,59,95,0.18);
+  }
+  #letters .letter-pane {
+    display: none;
+    animation: fadeIn 0.5s;
+    background: rgba(255,230,235,0.95);
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(255,59,95,0.09);
+    padding: 2rem;
+    color: #444;
+    user-select: text;
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+  #letters .letter-pane.active {
+    display: block;
+  }
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(16px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+  @keyframes popUp {
+    0% { transform: scale(0.7); opacity: 0; }
+    60% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes fadeInSurprise {
+    0% { opacity: 0; transform: translateY(-40px);}
+    100% { opacity: 1; transform: translateY(0);}
+  }
+  @keyframes fadeInSurpriseText {
+    0% { opacity: 0; transform: scale(0.8);}
+    100% { opacity: 1; transform: scale(1);}
+  }
+  @keyframes popBtn {
+    0% { transform: scale(0.5); opacity: 0;}
+    100% { transform: scale(1); opacity: 1;}
+  }
+</style>
+</head>
+<body>
+<div id="countdown-lock">
+  <h2>Hold on, Rakshu! 🎁</h2>
+  <p>This special page will unlock in:</p>
+  <div id="countdown-timer">Loading...</div>
+</div>
+<header>
+  <h1>For Rakshu 💖</h1>
+  <nav>
+    <button onclick="switchTab('welcome')">Welcome</button>
+    <button onclick="switchTab('gallery')">Gallery</button>
+    <button onclick="switchTab('memories')">Memories</button>
+    <button onclick="switchTab('letters')">Letters</button>
+    <button onclick="switchTab('surprise')">Surprise</button>
+    <div class="ribbon"></div>
+  </nav>
+</header>
+<section id="welcome" class="section active">
+  <h2>Welcome to the Celebration</h2>
+  <p>Happy Birthday, Rakshu! 🥳💖<br>
+Today isn’t just another day — it’s YOUR day, and we wanted to make it extra special.<br>
+So here’s a little world we built just for you — filled with memories, laughter, surprises, and love from all of us who are lucky to have you in our lives.<br>
+Every click, every corner of this page, is a tiny piece of our friendship and all the moments that make you so unforgettable.<br>
+Now go ahead… your celebration starts here!
+</p>
+  <button id="celebrate-btn">Celebrate 🎉</button>
+  <img id="celebrate-gif" src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExOGlnMGlldnFpcWN3eTI3aGNuM3RlYXY1NnZld3k4ODA5a216YzNjYyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/og14OQOkLmAQBQkhsR/giphy.gif" alt="celebrate gif"/>
+</section>
+<section id="gallery" class="section">
+  <div class="gallery">
+    <div class="photo-card" onclick="this.classList.toggle('flip')">
+      <div class="photo-inner">
+        <div class="photo-front"><img src="photo1.jpg" alt="Memory 1"/></div>
+        <div class="photo-back">You’re basically the human version of sunshine… with extra sparkle.☀️✨</div>
+      </div>
+    </div>
+    <div class="photo-card" onclick="this.classList.toggle('flip')">
+      <div class="photo-inner">
+        <div class="photo-front"><img src="photo2.jpg" alt="Memory 2"/></div>
+        <div class="photo-back">You don’t just enter a room, you upgrade it.😎😎</div>
+      </div>
+    </div>
+    <div class="photo-card" onclick="this.classList.toggle('flip')">
+      <div class="photo-inner">
+        <div class="photo-front"><img src="photo3.jpg" alt="Memory 3"/></div>
+        <div class="photo-back">You’re the kind of friend people write songs about… but cooler.🎶🎶</div>
+      </div>
+    </div>
+    <div class="photo-card" onclick="this.classList.toggle('flip')">
+      <div class="photo-inner">
+        <div class="photo-front"><img src="photo4.jpg" alt="Memory 4"/></div>
+        <div class="photo-back">If awesomeness was a crime, you’d be serving a life sentence.🚓😂</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="memories" class="section">
+  <h2>Memories Through Time</h2>
+  <div class="timeline">
+    <div class="memory left">
+      <div class="memory-content">
+        <p>The first time we met you, it was just a small live-chat interaction in Snax’s stream… who knew that tiny moment would turn into something so special? Slowly, things changed — we started connecting on Discord and Instagram. It was all new for us, and honestly, we were quite shy (especially me, Yash, and Tarun 😅), but you had this magic about you that instantly made us feel comfortable.</p>
+        <p>It felt like you were the missing piece in our lives. Back then, we were struggling, not even knowing how to express our feelings… but you taught us how. You showed us how to laugh freely, how to share without hesitation, and how to turn chaos into peace. We had so many fun moments together watching Snax’s streams, but it wasn’t always just fun — there were tough days too. Still, those were some of the best times we’ve had. You taught us how to enjoy life even when everything around felt messy.</p>
+      </div>
+    </div>
+    <div class="memory right">
+      <div class="memory-content">
+        <p>Soon, our chat interactions turned into voice calls and video calls. You’d tell us stories from your life, and we’d sit there like kids, feeling every emotion you felt. When you were happy, we felt that happiness. When you were emotional, we felt it too. For the first time in life, we truly shared our stories — the good, the bad, and everything in between. We’d listen to music together, and sometimes you’d fall asleep while listening, only to tell us the next day, “Oh sorry, I slept 😂.” Those were golden days.</p>
+        <p>Then came your job — and we remember everything about that phase. The morning bus struggles, reaching 30 minutes early yet still chasing for a seat, us keeping track to make sure you reached office on time… chatting with you while you were on the bus, trying to keep your spirits high. In those early days at work, when you felt alone during lunch breaks, we were always there on VC, cracking jokes and making sure you ate well. And on days without a lunchbox, we’d play BGMI in your lunch break. The evening video calls on your way back home? We miss those so much! And of course, the post-dinner gaming sessions — legendary.</p>
+      </div>
+    </div>
+    <div class="memory left">
+      <div class="memory-content">
+        <p>When you left the job, we knew it wasn’t easy, but we were there with you. Through each other’s low phases, we stood strong — and that’s what really mattered. In gaming too, we made memories worth a lifetime — BGMI, Scribble, Codenames, Minecraft… every match was chaos and laughter. In Minecraft, you were our <em>Master Chef</em> 😂 — no one went hungry if you were around. In Scribble, your drawings were pure art. In Codenames, you were the ultimate spymaster, and with you on our team, victory was almost guaranteed. And your insane luck — 1 X-suit, 1 ultimate suit, M4 Glacier level 2… all without even spending ₹200. Meanwhile, I’ve been playing since 2018 and have <em>nothing</em> 😭. You really are our lucky charm.</p>
+        <p>Last year, on this very day, you felt sad thinking no one was excited for your birthday. So we celebrated in-game with virtual firecrackers and made a promise — that next year, we’d celebrate it properly. And trust me, that promise stayed with us the entire year. So here it is — a small effort from our side to make your day special. <strong>Happy Birthday, Rakshu ji! 🥳💖</strong> Always keep smiling and spreading happiness the way you do. You’re truly one of the best people we’ve ever met, and everyone deserves a friend like you — no cap! Once again, <strong>Happiest Birthday, Rakshuuu jiiii!</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="letters" class="section">
+  <h2>Letters</h2>
+  <div class="letter-tabs">
+    <button class="active" data-letter="0">Nandini</button>
+    <button data-letter="1">Bhargav</button>
+    <button data-letter="2">Tarun</button>
+    <button data-letter="3">Vikrant</button>
+    <button data-letter="4">Yash</button>
+  </div>
+  <div class="letter-pane active">
+    <p>Dear Rakshu jiii, 💗</p>
+    <p>Happy Birthday once again! 🥳 Hamesha khush raho, aur apni life mein jo jo cheezein chahte ho, voh sab tumhe milein. Tumhare saare goals pure ho aur tum hamesha muskurate raho — kyunki tum smile karti ho to aur bhi pyari lagti ho. 💕🙂‍↔</p>
+    <p>Mujhe pata hai tum bahut strong ho. Tumhare andar itne guts hain ki life mein jo chaahoge, achieve kar loge. Bas kuch logon ko ignore maaro aur apni life mein badiya karte raho. 🙂‍↔🧿💗</p>
+    <p>Once again, Happy Birthday my gurl! 💗 Honestly, tum hi meri ek aisi girl best friend ho jispe main aankh band karke bharosa kar sakti hoon. 😭💋💗</p>
+    <p>With lots of love,<br>
+    Nandini 💖</p>
+  </div>
+  <div class="letter-pane">
+    <p><strong>Happy Birthday</strong> to someone I’m lucky to call my sister!  
+    Today is your special day, but honestly, every day is a special day — and you must enjoy it to the fullest.</p>
+    <p>You are stronger than you know, kinder than you realize, and more loved than you can imagine.  
+    I hope this year brings you everything your heart desires, because you truly deserve all the happiness in the world.  
+    <strong>Keep smiling, no matter what!</strong></p>
+    <br>
+    <p>Thanks for being supportive and always fun to be around.  
+    I’m so lucky to have a sister like you in my life.</p>
+    <p>Have the best birthday ever — you deserve it!  
+    Now go eat cake like it’s your job… because you deserve that too. <em>Hahaha</em> 🎂</p>
+    <br>
+    <p><strong>Your Brother,</strong><br>
+    Bhargav</p>
+  </div>
+  <div class="letter-pane">
+    <p>Happiest birthday Raksha ji 💖</p>
+
+<p>Pata nahi likhne ko nahi hota na bolne ko hota mujhse, lekin fir bhi aapke liye kya hi bolu.</p>
+
+<p>Tumhe chaand saa haseen bolu, ya phoolon sa maheen bolu,<br>
+Tum meri zindagi ki dua ho, tumhe apna ameen bolu.</p>
+
+<p>Tum meri duaaon ka jawab ho, ya tumhe apna naseeb bolu,<br>
+Ya bolu aapko apni jindgi ka filler,<br>
+Ya fir bol skte hai bot killer 😆<br>
+Haha<br>
+After you my life becomes more chiller,<br>
+And a little bit of thriller.</p>
+
+<p>Yes mam,<br>
+I remember you every try,<br>
+Every cry,<br>
+You universal dhamki — "if you don't do it I'll die" 😆</p>
+
+<p>And I still do it for you,<br>
+Because for me you're above the sky.</p>
+
+<p>Bas bhot shayri hogayi bhay,<br>
+Ab to ruka hi na jaaye,<br>
+Aap maano meri ek raat,<br>
+Please don't cry 🥺</p>
+
+<p>From your first hii,<br>
+To your last byee,<br>
+I just denied your every cry,<br>
+And I cherish your every shy.</p>
+
+<p>Helllloooo haiiiiii 🙌</p>
+
+<p>Raksha ji, that is not just a story, that is a part of my life — a chapter of my life — the sweetest chapter you can say because you're the best and no one can deny.</p>
+
+<p>Thank you Raksha ji,<br>
+For boosting me in my low time,<br>
+Thank you for supporting my every crime,<br>
+Thank you for laughing at my cheesy lines,<br>
+With you beside me, life feels divine,<br>
+Even the hardest paths are easy to climb.</p>
+
+<p>Thank you, thank you for showing me hope in my hard times,<br>
+Thank you for trusting me even when I was wrong,<br>
+For teaching me courage to stay strong.<br>
+Thank thank you for listening to songs with me for a long —<br>
+Kitna time jaata tha subah se raat.</p>
+
+<p>When people used to say that my music taste is not good somehow you loved it idk,<br>
+How you managing me somehow, varna people used to run from me,<br>
+You're just so cool for me.</p>
+
+<p>I remember you said "saari duniya ek taraf, ye ladka ek taraf"<br>
+And today I just want to say "saari duniya ek taraf, ye ladki ek taraf, aur me bhi usi taraf" 🤣<br>
+And just want to tell you, our every effort that you happy — that makes us happy — that's why we do it.</p>
+
+<p>When world used to teach me that I'm not worthy of love, you just came and said you're…</p>
+
+<p>Pata nhi yaar, you're so kind towards me,<br>
+Varna people used to ignore me for weeks,<br>
+You just feel sorry if you reply after an hour.</p>
+
+<p>But yess, last was not so good but you were there,<br>
+And idk about future but you're still there.<br>
+Ik your life includes a lot of struggle,<br>
+But don't worry, it is not only your struggles — it is our struggle.</p>
+
+<p>I usually don't wish to God but I wish you'll get all the things you deserve.<br>
+I should have written the journey in this but I already did that in journey section.<br>
+But I wish to God you get everything,<br>
+If not I'm there, don't worry.<br>
+I just want to say a lot still but a MF telling me "jaldi kar publish karna hai" 😡</p>
+
+<p>After all — Happy Birthday Babydoll, Lady Gaga, Doraemon, Rakshas, Rakshu, and so on…<br>
+Happy Birthday Raksha jii 🥷🏿</p>
+
+  </div>
+  <div class="letter-pane">
+    <p>Dear Badii Dalliii, 💌</p>
+
+Happy Birthday Badii Dalliii! 🥳</p>
+
+I hope aap hamesha khush raho, haste raho, healthy raho, aur apne iss chote bhai ko kabhi bhoolna mat... warna bomb se uda dunga 😌</p>
+
+Baaki, thank you for always supporting me and caring for me. Tumhari har ek baat mere liye special hai. ❤️</p>
+
+Hope we meet soon in the future, fir waha pe aake rakhi bandhwaonga as promised 🤞🏻</p>
+
+With love,  
+Vikrant</p>
+
+  </div>
+  <div class="letter-pane">
+    <p>Dear <strong>Rakshuu ji</strong>,</p>
+    <p><strong>Happy Birthday once again!! 🥳</strong> Aaj ka din mere liye <strong>bohot special</strong> hai, kyunki obviously… it’s your <strong>birthdayyyyy!!! 🥳🎉</strong> You truly deserve every bit of this celebration and all the happiness that comes your way.</p>
+    <p>Letter likhte waqt na, I’m recalling everything — every laugh we shared, every little moment that’s now etched in my heart and mind. Waise toh aap sabke liye <strong>bohot hi khaas</strong> ho, but for me, <strong>shayad thodi si extra special</strong> ho… because you’ve taught me a lot of things in life. Mujhe pata hai, mai apni day-to-day life mein kitni mistakes karta hu, aur kitna <strong>emotionally imbalanced</strong> raha hu throughout last year… but you were always there for me when I needed you the most.</p>
+    <p>There were moments when it felt like the whole sky was about to come crashing down on me… but you were always there, <strong>holding out your hand</strong> and <strong>helping me find my way out</strong>. I’m truly happy that you, Tarun, and I stood together through <strong>thick and thin</strong>.</p>
+    <p>To be honest, last year was — if not the toughest — definitely one of the <strong>hardest years</strong> of my life. I went through things <strong>no one knows about</strong>, faced <strong>lows deeper than ever before</strong>, and dealt with situations I’d never encountered. But in the middle of all that, there was a <strong>ray of hope</strong> that came from you — giving me the strength to grow stronger and fight harder.</p>
+    <p><strong>Rakshu ji</strong>, you truly deserve every bit of <strong>happiness and joy</strong> in life. You are the <strong>purest soul</strong> I have ever known, and if I had to set a standard for what it means to have a good heart, you would be the very definition of it. You are a <strong>rare soul</strong>, and finding someone like you across the vast oceans of the internet is truly <strong>extraordinary</strong>. You were the one who could <strong>hear my voice even in my silences</strong>… who understood me when I couldn’t put things into words. You brought <strong>happiness and joy</strong> in ways I can never fully express, and for that, I am deeply <strong>grateful</strong> to have you.</p>
+    <p>I want you to know that <strong>you mean a lot more</strong> to me (and to us) than you think. I hope you are reading this letter at the very end, because I want you to see it as a <strong>small effort</strong> from our side to make your <strong>special day</strong> even more special — and I truly hope you like it.</p>
+    <p>Last year, I promised that next year we’ll celebrate your birthday even better… and today, I promise that <strong>next year will be 10 times better</strong> than this one. Whatever we couldn’t do this year, we’ll make sure to do next year. <strong>Pakkkaaa! 💖</strong></p>
+    <p><strong>ONCE AGAIN… A VERY VERY VERYYYYYYY HAPPY BIRTHDAY TO YOU, RAKSHUU JIIII!!! 🎉💖</strong></p>
+    <p>Lots of love,<br>
+    <strong>Yash ✨</strong></p>
+  </div>
+</section>
+<section id="surprise" class="section">
+  <div id="surprise-anim" style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:60vh;">
+    <div style="animation: popUp 1s cubic-bezier(.68,-0.55,.27,1.55); background:linear-gradient(135deg, #ffe6eb 60%, #ffb6c1 100%); border-radius:40px; box-shadow:0 6px 24px rgba(255,59,95,0.18); padding:2.5rem; text-align:center; max-width:450px;">
+      <h2 style="font-family:'Pacifico',cursive; color:#ff6f91; font-size:2.5rem; margin:0 0 1rem 0; animation: fadeInSurprise 1.1s;">A Special Surprise! 🎥</h2>
+      <p style="color:#ff406e; font-size:1.15rem; font-family:'Poppins'; animation: fadeInSurpriseText 1.8s;">Click the button to reveal your surprise video, Rakshu! 💖</p>
+      <button id="surpriseBtn" style="background:linear-gradient(90deg, #ff729a, #ff3b5f); color:#fff; border:none; padding:0.8rem 2.2rem; font-size:1.3rem; border-radius:30px; margin-top:1.6rem; box-shadow:0 6px 15px rgba(255,111,145,0.22); font-family:'Poppins'; font-weight:700; cursor:pointer; transition:background 0.4s, transform 0.2s; animation: popBtn 2s;">
+        Play Surprise Video 🎊
+      </button>
+      <div id="video-container" style="margin-top:2.2rem; display:none;">
+        <!-- iframe added dynamically by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+<div id="fireworks-container"></div>
+<script>
+  window.addEventListener('load', () => {
+    const buttons = document.querySelectorAll('nav button');
+    const ribbon = document.querySelector('.ribbon');
+    const sections = document.querySelectorAll('.section');
+    const letterTabs = document.querySelectorAll('.letter-tabs button');
+    const letterPanes = document.querySelectorAll('.letter-pane');
+    function moveRibbon(button) {
+      const rect = button.getBoundingClientRect();
+      const navRect = button.parentElement.getBoundingClientRect();
+      ribbon.style.width = rect.width + 'px';
+      ribbon.style.left = (rect.left - navRect.left) + 'px';
+    }
+    window.switchTab = (id) => {
+      sections.forEach(s => s.classList.remove('active'));
+      const selected = document.getElementById(id);
+      if(selected) selected.classList.add('active');
+      const btn = [...buttons].find(b => b.onclick.toString().includes(id));
+      if(btn) moveRibbon(btn);
+      // Hide and remove YouTube iframe if leaving surprise tab
+      if(id !== 'surprise') {
+        const videoContainer = document.getElementById('video-container');
+        if(videoContainer) {
+          videoContainer.style.display = 'none';
+          const oldIframe = document.getElementById('surpriseVideoIframe');
+          if (oldIframe) {
+            oldIframe.parentNode.removeChild(oldIframe);
+          }
+        }
+      }
+    };
+    moveRibbon(buttons[0]);
+    letterTabs.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        letterTabs.forEach(b => b.classList.remove('active'));
+        letterPanes.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        letterPanes[idx].classList.add('active');
+      });
+    });
+    // No swipe gesture code to avoid accidental tab changes on scroll
+    const countdownLock = document.getElementById('countdown-lock');
+    const countdownTimer = document.getElementById('countdown-timer');
+    const unlockDate = new Date(2025,7,11,12,20,0); // August 11, 2025, 12:20pm
+    function hideOverlay() {
+      countdownLock.style.transition = 'opacity 0.6s ease';
+      countdownLock.style.opacity = 0;
+      setTimeout(() => countdownLock.style.display = 'none', 600);
+    }
+    function updateCountdown() {
+      const now = new Date();
+      const diff = unlockDate - now;
+      if(diff <= 0) {
+        countdownTimer.textContent = 'Unlocked!';
+        hideOverlay();
+        clearInterval(countdownInterval);
+        runFireworks();
+        return;
+      }
+      const days = Math.floor(diff/86400000);
+      const hours = Math.floor((diff/3600000)%24);
+      const minutes = Math.floor((diff/60000)%60);
+      const seconds = Math.floor((diff/1000)%60);
+      countdownTimer.textContent = `${days}d ${hours.toString().padStart(2,'0')}h ${minutes.toString().padStart(2,'0')}m ${seconds.toString().padStart(2,'0')}s`;
+    }
+    const countdownInterval = setInterval(updateCountdown, 1000);
+    updateCountdown();
+    // Floating emojis
+    const emojis = ['💖','✨','🌸','⭐'];
+    setInterval(() => {
+      const span = document.createElement('span');
+      span.className = 'floating';
+      span.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      span.style.left = Math.random()*100 + 'vw';
+      span.style.fontSize = 16 + Math.random()*24 + 'px';
+      document.body.appendChild(span);
+      setTimeout(()=>span.remove(), 10000);
+    }, 800);
+    // Fireworks effect
+    function runFireworks() {
+      const container = document.getElementById('fireworks-container');
+      container.innerHTML = '';
+      const canvas = document.createElement('canvas');
+      canvas.className = 'fireworks-canvas';
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      container.appendChild(canvas);
+      const ctx = canvas.getContext('2d');
+      let sparks = [];
+      let cycles = 0;
+      class Spark {
+        constructor(x, y, angle, speed, color) {
+          this.x = x;
+          this.y = y;
+          this.angle = angle;
+          this.speed = speed;
+          this.color = color;
+          this.alpha = 1;
+          this.size = 2 + Math.random()*2;
+          this.decay = 0.015 + Math.random()*0.015;
+        }
+        update() {
+          this.alpha -= this.decay;
+          this.x += Math.cos(this.angle)*this.speed;
+          this.y += Math.sin(this.angle)*this.speed + 0.4;
+          this.speed *= 0.95;
+        }
+        draw() {
+          if(this.alpha<=0) return;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, 2*Math.PI);
+          ctx.fillStyle = `rgba(${this.color.r},${this.color.g},${this.color.b},${this.alpha})`;
+          ctx.shadowBlur = 6;
+          ctx.shadowColor = `rgba(${this.color.r},${this.color.g},${this.color.b},${this.alpha})`;
+          ctx.fill();
+        }
+      }
+      function randomColor() {
+        return {
+          r: 150 + Math.floor(Math.random()*105),
+          g: 150 + Math.floor(Math.random()*105),
+          b: 150 + Math.floor(Math.random()*105)
+        };
+      }
+      function createSparks() {
+        for(let n=0; n<3; ++n) {
+          let cx = 100 + Math.random()*(canvas.width-200);
+          let cy = 70 + Math.random()*(canvas.height/2-100);
+          for(let i=0; i<40; ++i) {
+            sparks.push(new Spark(cx, cy, (Math.PI*2/40)*i, 3 + Math.random()*3, randomColor()));
+          }
+        }
+      }
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        sparks.forEach((spark, index)=> {
+          spark.update();
+          spark.draw();
+          if(spark.alpha <= 0) sparks.splice(index, 1);
+        });
+        if(sparks.length === 0) {
+          cycles++;
+          if(cycles < 2) {
+            setTimeout(createSparks, 300);
+          } else {
+            setTimeout(() => {
+              if(canvas.parentElement) canvas.parentElement.removeChild(canvas);
+            }, 500);
+            return;
+          }
+        }
+        requestAnimationFrame(loop);
+      }
+      createSparks();
+      loop();
+      window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }, {once:true});
+    }
+    // Celebrate button
+    const celebrateBtn = document.getElementById('celebrate-btn');
+    const celebrateGif = document.getElementById('celebrate-gif');
+    celebrateBtn.addEventListener('click', () => {
+      const src = celebrateGif.src;
+      celebrateGif.classList.remove('show');
+      celebrateGif.src = '';
+      setTimeout(() => {
+        celebrateGif.src = src;
+        celebrateGif.classList.add('show');
+      }, 50);
+      document.body.classList.toggle('night-mode');
+      runFireworks();
+    });
+    // Surprise video button - dynamically create iframe on each click
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    const videoContainer = document.getElementById('video-container');
+    if (surpriseBtn) {
+      surpriseBtn.addEventListener('click', () => {
+        surpriseBtn.style.transform = 'scale(1.15)';
+        setTimeout(() => {
+          surpriseBtn.style.transform = '';
+        }, 160);
+        videoContainer.style.display = 'block';
+        videoContainer.style.animation = 'popUp 1.15s';
+        // Remove existing iframe and append new one every click
+        const oldIframe = document.getElementById('surpriseVideoIframe');
+        if (oldIframe) {
+          oldIframe.parentNode.removeChild(oldIframe);
+        }
+        const iframe = document.createElement('iframe');
+        iframe.id = 'surpriseVideoIframe';
+        iframe.width = '100%';
+        iframe.height = '330';
+        iframe.style.borderRadius = '20px';
+        iframe.style.boxShadow = '0 0 16px rgba(255,105,133,0.12)';
+        iframe.setAttribute('frameborder', '0');
+        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+        iframe.setAttribute('allowfullscreen', '');
+        iframe.setAttribute('title', 'Surprise Video');
+        iframe.src = "https://www.youtube.com/embed/CSmadklwNUE?si=NPwBoOmmHeouoJSn&autoplay=1";
+        videoContainer.appendChild(iframe);
+      });
+    }
+  });
+</script>
+</body>
+</html>
